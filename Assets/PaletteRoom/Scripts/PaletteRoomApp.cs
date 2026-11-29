@@ -685,7 +685,7 @@ namespace PaletteRoom
             StartTutorialIfNew();
         }
 
-        /// <summary>The first time into a room (after the floor and room scan), the short tour starts by itself; it can be skipped.</summary>
+        /// <summary>The first time into a room (after the look-around), the short tour starts by itself; it can be skipped.</summary>
         bool StartTutorialIfNew()
         {
             if (SaveData.TutorialSeen || (TestModeActive && autoStartSampleRoom))

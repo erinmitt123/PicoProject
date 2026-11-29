@@ -1,38 +1,38 @@
 {
   "pinch": {
     "text": "Point and pinch. Point at a button and pinch your thumb and finger together to press it. With controllers, pull the trigger. Point at Next and pinch.",
-    "voice": "en_US-ljspeech-medium",
-    "hash": "74d24355648221f2",
-    "seconds": 9.45
+    "voice": "kokoro:Kokoro-82M:af_heart:1.0",
+    "hash": "6e83b1ce6e70ad28",
+    "seconds": 8.24
   },
   "open-shop": {
     "text": "Open the shopping list. Every piece of furniture is in here, in real-world sizes. Press Shopping list.",
-    "voice": "en_US-ljspeech-medium",
-    "hash": "f7129987e26e8099",
-    "seconds": 7.39
+    "voice": "kokoro:Kokoro-82M:af_heart:1.0",
+    "hash": "8708ca340da9ac08",
+    "seconds": 6.23
   },
   "move": {
     "text": "Move it. Point at any piece, near or far, and pinch to grab it. Move your hand, then let go. Grab the sofa and move it.",
-    "voice": "en_US-ljspeech-medium",
-    "hash": "7797be8e9e174fbc",
-    "seconds": 9.12
+    "voice": "kokoro:Kokoro-82M:af_heart:1.0",
+    "hash": "e5991a02482b1afa",
+    "seconds": 7.01
   },
   "palette": {
     "text": "Pick a palette. Each card is a set of colors. Pick one and the whole room changes to match. Pinch a palette card.",
-    "voice": "en_US-ljspeech-medium",
-    "hash": "2abfc8e141810405",
-    "seconds": 8.06
+    "voice": "kokoro:Kokoro-82M:af_heart:1.0",
+    "hash": "ee2a6f6cb438d446",
+    "seconds": 6.52
   },
   "done": {
     "text": "You're all set. The color wheel, briefs, lookbook and settings are all on the Palettes panel. Have fun!",
-    "voice": "en_US-ljspeech-medium",
-    "hash": "e8a01a54ffb445a3",
-    "seconds": 6.68
+    "voice": "kokoro:Kokoro-82M:af_heart:1.0",
+    "hash": "2cf5fb8625618371",
+    "seconds": 5.77
   },
   "drag-sofa": {
     "text": "Drag in a sofa. Pinch a picture, drag it out into your room, and let go where you want it. Drag the sofa into your room.",
-    "voice": "en_US-ljspeech-medium",
-    "hash": "43e134c5b9f3cb53",
-    "seconds": 7.64
+    "voice": "kokoro:Kokoro-82M:af_heart:1.0",
+    "hash": "1c111342d7de4156",
+    "seconds": 6.97
   }
 }

@@ -43,6 +43,20 @@ namespace PaletteRoom
             ["Your room opens as soon as this is done."] = "完成后即可进入你的房间。",
             ["Then a quick look around the room, and you're in."] = "然后快速环顾一下房间，就可以开始了。",
             ["Cancel"] = "取消",
+            ["Skip"] = "跳过",
+            ["Skip the look-around?"] = "跳过环顾？",
+            ["Furniture is placed around what the headset has seen. Without a look around, pieces may land in your real furniture, so the experience will be less accurate. You can still move pieces by hand."] =
+                "家具会根据头显看到的内容摆放。如果不环顾房间，家具可能会和你的真实家具重叠，体验会不够精确。你仍然可以手动移动家具。",
+            ["Skip anyway"] = "仍然跳过",
+            ["Keep looking"] = "继续环顾",
+            ["Continue without a room scan?"] = "不扫描房间就继续？",
+            ["Without a scan, Palette Room can't see your walls or real furniture, so pieces may be placed through them and the experience will be less accurate. You can still move pieces by hand."] =
+                "没有扫描，调色间就看不到你的墙壁和真实家具，家具可能会穿过它们摆放，体验会不够精确。你仍然可以手动移动家具。",
+            ["Continue anyway"] = "仍然继续",
+            ["Go back"] = "返回",
+            ["Continue without scanning"] = "不扫描，直接继续",
+            ["The room scan didn't finish. Try again, or start without it (furniture placement will be less accurate)."] =
+                "房间扫描没有完成。请重试，或不扫描直接开始（家具摆放会不够精确）。",
             ["Confirm"] = "确认",
             ["OK"] = "好的",
             ["Exit"] = "退出",

@@ -9,10 +9,12 @@ namespace PaletteRoom
     /// First thing the user sees: two ways in and nothing else to work out. "Start in my room" and "Try a
     /// sample room", or, when a room from last time is saved, "Continue last room" and "Start a new room".
     /// A scan prompt appears only when the headset has no room set-up, and a room-scale prompt only when its
-    /// boundary is stationary (standing in place). Every way in first asks the user,
-    /// each on a screen of its own, to tap their floor and then to stand up and look around the room, so
-    /// the live 3D scan has seen the real furniture before anything is placed (both once a session, both
-    /// skipped on an <see cref="Emulator"/>). The language switch and Settings sit by the title (leaving the app is in Settings). On a first visit the panel only explains the app and offers the guided tour. Spawns in front of the user at a
+    /// boundary is stationary (standing in place). The floor comes from the headset's own boundary set-up
+    /// (a floor-level tracking origin), so it isn't asked for; "Floor height" on the dock can still correct it.
+    /// Every way in first asks the user to stand up and look around the room, so the live 3D scan has seen
+    /// the real furniture before anything is placed (once a session, skipped on an <see cref="Emulator"/>).
+    /// Both the look-around and the PICO room scan can be skipped, after a warning that furniture placement
+    /// will be less accurate: neither works for everyone. The language switch and Settings sit by the title (leaving the app is in Settings). On a first visit the panel only explains the app and offers the guided tour. Spawns in front of the user at a
     /// comfortable height.
     /// </summary>
     public class WelcomePanel : MonoBehaviour
@@ -38,6 +40,15 @@ namespace PaletteRoom
         GameObject m_ScanScreen;
         bool m_Scanning;
         bool m_LookedAround; // once a session
+
+        // Skipping a scan: a warning screen first, from the look-around or from the PICO room scan.
+        enum SkipFrom { None, LookAround, RoomScan }
+        SkipFrom m_SkipFrom;
+        bool m_ScanSkipped;  // carry on without the PICO room scan (once a session)
+        bool m_ScanFailed;   // the PICO room scan came back without success
+        bool m_ScanCaptured; // the PICO room scan succeeded this session (its walls may still be loading)
+        GameObject m_SkipScreen;
+        TextMeshProUGUI m_SkipTitle, m_SkipBody, m_SkipConfirmLabel, m_SkipBackLabel;
 
         Canvas m_Canvas;
         Button m_PrimaryButton;
@@ -153,13 +164,26 @@ namespace PaletteRoom
 
             BuildFloorScreen(panel.transform);
             BuildScanScreen(panel.transform);
+            BuildSkipScreen(panel.transform);
 
             m_Floor.FloorChanged += _ => Refresh();
             m_Calibrator.Completed += OnFloorSet;
             if (m_Scene != null)
                 m_Scene.Changed += Refresh;
             if (m_Scanner != null)
-                m_Scanner.Finished += _ => Refresh();
+                m_Scanner.Finished += ok =>
+                {
+                    m_ScanFailed = !ok;
+                    if (ok)
+                    {
+                        // The user has just walked the whole room in PICO's room set-up: don't ask for a
+                        // scan again while its walls load, and don't ask for the look-around as well.
+                        m_ScanCaptured = true;
+                        m_LookedAround = true;
+                        Debug.Log("[PaletteRoom] Room Capture done; skipping the look-around this session.");
+                    }
+                    Refresh();
+                };
             Refresh();
         }
 
@@ -290,13 +314,81 @@ namespace PaletteRoom
             m_ScanHint = UIKit.Label(screen, "Hint", "Please stand up", 18f, Attention, TextAlignmentOptions.Center, FontStyles.Bold);
             UIKit.Place(m_ScanHint.rectTransform, Pad, Pad + Art + 92f, Width - 2 * Pad, 26f);
 
-            AddCancel(screen);
+            // Cancel and Skip side by side: the look-around doesn't work for everyone.
+            const float ButtonW = 190f, ButtonGap = 16f;
+            AddCancel(screen, Width / 2f - ButtonGap / 2f - ButtonW, ButtonW);
+            var skip = UIKit.Button(screen, "Skip", "Skip", 18f, false, () => ShowSkipWarning(SkipFrom.LookAround));
+            UIKit.Place((RectTransform)skip.transform, Width / 2f + ButtonGap / 2f, SetupHeight - Pad - 46f, ButtonW, 46f);
         }
 
-        void AddCancel(Transform screen)
+        void AddCancel(Transform screen, float x = (Width - 170f) / 2f, float width = 170f)
         {
             var cancel = UIKit.Button(screen, "Cancel", "Cancel", 18f, false, CancelSetup, Icons.Close);
-            UIKit.Place((RectTransform)cancel.transform, (Width - 170f) / 2f, SetupHeight - Pad - 46f, 170f, 46f);
+            UIKit.Place((RectTransform)cancel.transform, x, SetupHeight - Pad - 46f, width, 46f);
+        }
+
+        const float SkipHeight = 446f;
+
+        /// <summary>The warning before skipping a scan: what will be less accurate, then skip or go back.</summary>
+        void BuildSkipScreen(Transform parent)
+        {
+            var screen = NewScreen(parent, "Skip Screen");
+            m_SkipScreen = screen.gameObject;
+
+            m_SkipTitle = UIKit.Label(screen, "Title", string.Empty, 30f, UIKit.TextColor, TextAlignmentOptions.Center, FontStyles.Bold);
+            UIKit.Place(m_SkipTitle.rectTransform, Pad, Pad, Width - 2 * Pad, 84f);
+
+            m_SkipBody = UIKit.Label(screen, "Body", string.Empty, 20f, UIKit.MutedTextColor, TextAlignmentOptions.Center);
+            m_SkipBody.enableAutoSizing = true;
+            m_SkipBody.fontSizeMin = 15f;
+            m_SkipBody.fontSizeMax = 20f;
+            UIKit.Place(m_SkipBody.rectTransform, Pad, Pad + 92f, Width - 2 * Pad, 150f);
+
+            var confirm = UIKit.Button(screen, "Skip Anyway", string.Empty, 22f, true, ConfirmSkip);
+            m_SkipConfirmLabel = confirm.GetComponentInChildren<TextMeshProUGUI>();
+            UIKit.Place((RectTransform)confirm.transform, Pad, Pad + 254f, Width - 2 * Pad, 60f);
+
+            var back = UIKit.Button(screen, "Go Back", string.Empty, 19f, false, CancelSkip);
+            m_SkipBackLabel = back.GetComponentInChildren<TextMeshProUGUI>();
+            UIKit.Place((RectTransform)back.transform, Pad, Pad + 326f, Width - 2 * Pad, 52f);
+        }
+
+        void ShowSkipWarning(SkipFrom from)
+        {
+            m_SkipFrom = from;
+            PlaceInFront();
+            Refresh();
+        }
+
+        void ConfirmSkip()
+        {
+            var from = m_SkipFrom;
+            m_SkipFrom = SkipFrom.None;
+            if (from == SkipFrom.LookAround)
+            {
+                m_Scanning = false;
+                m_LookedAround = true; // not asked again this session
+                Debug.Log("[PaletteRoom] Look-around skipped; furniture placement will be less accurate.");
+            }
+            else if (from == SkipFrom.RoomScan)
+            {
+                m_ScanSkipped = true;
+                Debug.Log("[PaletteRoom] Room scan skipped; furniture placement will be less accurate.");
+            }
+            PlaceInFront();
+            if (m_AfterSetup != null)
+                Advance();
+            else
+                Refresh();
+        }
+
+        void CancelSkip()
+        {
+            // Back to the look-around (it carries on), or back to the start screen.
+            if (m_SkipFrom == SkipFrom.RoomScan)
+                m_AfterSetup = null;
+            m_SkipFrom = SkipFrom.None;
+            Refresh();
         }
 
         /// <summary>Animates the floor picture: the hand reaches down, the floor ripples where it lands.</summary>
@@ -395,6 +487,7 @@ namespace PaletteRoom
         {
             m_AfterSetup = null;
             m_Scanning = false;
+            m_SkipFrom = SkipFrom.None;
             if (m_Calibrator != null && m_Calibrator.IsActive)
                 m_Calibrator.Cancel();
             gameObject.SetActive(false);
@@ -417,12 +510,6 @@ namespace PaletteRoom
             transform.rotation = Quaternion.LookRotation(forward, Vector3.up);
         }
 
-        /// <summary>
-        /// Furniture stands on the floor, so a room is only entered once the user has tapped their real floor
-        /// (a detected floor isn't trusted on its own). An emulator has no real floor to tap and skips this.
-        /// </summary>
-        bool FloorReady => m_Floor.State == FloorState.SetByTap || m_Floor.State == FloorState.Simulated || Emulator.IsActive;
-
         /// <summary>Nothing done yet: the panel just explains the app and offers the tour.</summary>
         static bool FirstVisit => !SaveData.TutorialSeen && !SaveData.HasLastRoom;
 
@@ -434,7 +521,7 @@ namespace PaletteRoom
 
         void OnPrimaryPressed()
         {
-            // On a first visit the tour starts by itself once the floor and room scan are done.
+            // On a first visit the tour starts by itself once the room scan is done.
             if (FirstVisit)
                 Enter(() => StartMyRoomRequested?.Invoke());
             else if (SaveData.HasLastRoom)
@@ -457,22 +544,23 @@ namespace PaletteRoom
 
         void Enter(Action start)
         {
-            Debug.Log($"[PaletteRoom] Start pressed, floor state {m_Floor.State}, floor ready: {FloorReady}, looked around: {LookedAround}.");
+            Debug.Log($"[PaletteRoom] Start pressed, floor state {m_Floor.State}, looked around: {LookedAround}, room scan: {HasRoomScan}.");
             m_AfterSetup = start;
+            // No room set-up on the headset: say what that costs before going in without one.
+            if (NeedsScan && !m_ScanSkipped)
+            {
+                ShowSkipWarning(SkipFrom.RoomScan);
+                return;
+            }
             Advance();
         }
 
-        /// <summary>The next set-up step still to do, or into the room once both are done.</summary>
+        /// <summary>The look-around if it's still to do, or into the room.</summary>
         void Advance()
         {
             if (m_AfterSetup == null)
                 return;
-            if (!FloorReady)
-            {
-                if (!m_Calibrator.IsActive)
-                    m_Calibrator.Begin();
-            }
-            else if (!LookedAround)
+            if (!LookedAround)
             {
                 if (!m_Scanning)
                 {
@@ -502,7 +590,7 @@ namespace PaletteRoom
         {
             if (m_FloorScreen != null && m_FloorScreen.activeInHierarchy)
                 AnimateFloorPicture();
-            if (!m_Scanning)
+            if (!m_Scanning || m_SkipFrom != SkipFrom.None)
                 return;
             FollowHead();
             float eyeHeight = m_Head.position.y - m_Floor.FloorY;
@@ -557,6 +645,13 @@ namespace PaletteRoom
 
         void OnScanPressed()
         {
+            // While a scan is running (or stuck), the button offers to carry on without it.
+            if (Capturing)
+            {
+                ShowSkipWarning(SkipFrom.RoomScan);
+                return;
+            }
+            m_ScanFailed = false;
             m_Scanner.Launch();
             Refresh();
         }
@@ -565,6 +660,7 @@ namespace PaletteRoom
         {
             m_AfterSetup = null;
             m_Scanning = false;
+            m_SkipFrom = SkipFrom.None;
             if (m_Calibrator.IsActive)
                 m_Calibrator.Cancel();
             PlaceInFront();
@@ -577,18 +673,35 @@ namespace PaletteRoom
                 return;
 
             bool settingFloor = m_Calibrator.IsActive;
-            bool scanning = !settingFloor && m_Scanning;
-            m_HomeScreen.SetActive(!settingFloor && !scanning);
+            bool skipping = !settingFloor && m_SkipFrom != SkipFrom.None;
+            bool scanning = !settingFloor && !skipping && m_Scanning;
+            m_HomeScreen.SetActive(!settingFloor && !scanning && !skipping);
             m_FloorScreen.SetActive(settingFloor);
             m_ScanScreen.SetActive(scanning);
+            m_SkipScreen.SetActive(skipping);
+            if (skipping)
+            {
+                SetHeight(SkipHeight);
+                if (m_SkipFrom == SkipFrom.LookAround)
+                {
+                    m_SkipTitle.Localize("Skip the look-around?");
+                    m_SkipBody.Localize("Furniture is placed around what the headset has seen. Without a look around, pieces may land in your real furniture, so the experience will be less accurate. You can still move pieces by hand.");
+                    m_SkipConfirmLabel.Localize("Skip anyway");
+                    m_SkipBackLabel.Localize("Keep looking");
+                }
+                else
+                {
+                    m_SkipTitle.Localize("Continue without a room scan?");
+                    m_SkipBody.Localize("Without a scan, Palette Room can't see your walls or real furniture, so pieces may be placed through them and the experience will be less accurate. You can still move pieces by hand.");
+                    m_SkipConfirmLabel.Localize("Continue anyway");
+                    m_SkipBackLabel.Localize("Go back");
+                }
+                return;
+            }
             if (settingFloor || scanning)
             {
                 SetHeight(SetupHeight);
-                // Two steps before the room opens: the floor, then the look around.
-                if (m_AfterSetup == null || LookedAround)
-                    m_FloorNext.SetPlain(string.Empty);
-                else
-                    m_FloorNext.Localize("Step {0} of {1}", settingFloor ? 1 : 2, 2);
+                m_FloorNext.SetPlain(string.Empty);
                 return;
             }
 
@@ -612,18 +725,24 @@ namespace PaletteRoom
             float homeHeight = top + 78f + (first ? 48f : 56f) + Pad;
             float noticesY = homeHeight - Pad + 18f;
 
-            bool capturing = m_Scanner != null && m_Scanner.Busy;
-            bool needsScan = RoomScanner.Available && m_SuggestScan && !HasRoomScan;
+            bool capturing = Capturing;
+            bool needsScan = NeedsScan && !m_ScanSkipped;
             m_PrimaryButton.interactable = !capturing;
             m_SecondaryButton.interactable = !capturing;
-            m_ScanNotice.Localize(capturing ? "Scanning your room in PICO room set-up…" : "Scan your room so furniture fits around your walls and real furniture.");
-            m_ScanButton.interactable = !capturing;
+            if (capturing)
+                m_ScanNotice.Localize("Scanning your room in PICO room set-up…");
+            else if (m_ScanFailed)
+                m_ScanNotice.Localize("The room scan didn't finish. Try again, or start without it (furniture placement will be less accurate).");
+            else
+                m_ScanNotice.Localize("Scan your room so furniture fits around your walls and real furniture.");
+            // While scanning, the button lets the user carry on without it, in case the scan never comes back.
+            m_ScanButton.GetComponentInChildren<TextMeshProUGUI>().Localize(capturing ? "Continue without scanning" : "Scan my room");
 
             // Stack whichever notices apply under the start buttons and size the panel to fit.
             float y = noticesY;
             bool boundary = m_Boundary == RoomScale.Boundary.Stationary;
             y = PlaceNotice(m_BoundaryNotice, m_BoundaryButton.gameObject, boundary, true, y, 100f);
-            y = PlaceNotice(m_ScanNotice, m_ScanButton.gameObject, capturing || needsScan, needsScan, y, 50f);
+            y = PlaceNotice(m_ScanNotice, m_ScanButton.gameObject, capturing || needsScan, true, y, m_ScanFailed ? 76f : 50f);
             SetHeight(y > noticesY ? y - NoticeGap + Pad : homeHeight);
         }
 
@@ -654,6 +773,12 @@ namespace PaletteRoom
         }
 
         bool HasRoomScan => m_Scene != null && m_Scene.WallCount > 0;
+
+        /// <summary>No room set-up on the headset (or the last scan failed), so placement can't avoid walls.</summary>
+        bool NeedsScan => RoomScanner.Available && (m_SuggestScan || m_ScanFailed) && !HasRoomScan && !m_ScanCaptured;
+
+        /// <summary>A PICO room scan is running, unless the user chose to carry on without it.</summary>
+        bool Capturing => m_Scanner != null && m_Scanner.Busy && !m_ScanSkipped;
 
         void SetHeight(float height) => ((RectTransform)m_Canvas.transform).sizeDelta = new Vector2(Width, height);
     }

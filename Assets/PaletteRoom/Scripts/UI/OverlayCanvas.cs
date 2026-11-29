@@ -96,8 +96,15 @@ namespace PaletteRoom
             GetComponentsInChildren(true, m_Graphics);
             foreach (var g in m_Graphics)
             {
-                if (g is TMP_SubMeshUI)
-                    continue; // fallback glyphs copy their material from the parent text's
+                if (g is TMP_SubMeshUI sub)
+                {
+                    // Glyphs from a fallback font (the button icons, Chinese text) draw with their own
+                    // material, which TMP copies from the parent text's material, often before the
+                    // parent was switched to the overlay copy; it then keeps its depth test and the
+                    // scene mesh hides the icons. TMP owns these copies, so switch them in place.
+                    UIKit.MakeOverlay(sub.sharedMaterial);
+                    continue;
+                }
                 if (g is TMP_Text text)
                 {
                     var shared = text.fontSharedMaterial;

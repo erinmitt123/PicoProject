@@ -44,6 +44,14 @@ namespace PaletteRoom
                 var result = await PXR_MixedReality.StartSceneCaptureAsync();
                 ok = result == PxrResult.SUCCESS;
                 Debug.Log($"[PaletteRoom] Room Capture finished: {result}.");
+                if (ok)
+                {
+                    // Plane detection was started before the scan and can keep reporting the old room;
+                    // restart it so the new walls and furniture arrive.
+                    var stop = PXR_MixedReality.StopSenseDataProvider(PxrSenseDataProviderType.PlaneDetection);
+                    var start = await PXR_MixedReality.StartSenseDataProvider(PxrSenseDataProviderType.PlaneDetection);
+                    Debug.Log($"[PaletteRoom] Plane detection restarted after Room Capture (stop {stop}, start {start}).");
+                }
             }
             catch (Exception e)
             {
