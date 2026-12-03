@@ -200,6 +200,11 @@ namespace PaletteRoom
             if (m_Item == null)
                 return;
 
+            if (m_Item.Mount == FurnitureMount.Floor && grabInteractable.interactorsSelecting.Count >= 2)
+                TwoHandTurn(grabInteractable, ref targetPose);
+            else
+                m_TwoHand = false;
+
             // Every root sits at the piece's bottom, so nothing may go below the floor (the room root's height).
             float floorY = FloorY;
             var p = targetPose.position;
@@ -223,6 +228,72 @@ namespace PaletteRoom
             SetTint(m_Invalid);
             if (m_Invalid && !wasInvalid)
                 StartCoroutine(BlockedBuzz()); // feel it the moment the piece moves onto a spot it can't go
+        }
+
+        // ---- two-handed turning --------------------------------------------------------------
+
+        /// <summary>Degrees the piece turns per degree the hands turn around each other.</summary>
+        const float TurnGain = 1.5f;
+        /// <summary>Turns land on steps this size, counted from the walls, so 90° is square to them.</summary>
+        const float SnapStep = 15f;
+        /// <summary>The hands must turn this far before snapping starts, so carrying with two hands doesn't twist the piece.</summary>
+        const float SnapDeadZone = 2f;
+
+        bool m_TwoHand;
+        float m_YawAtJoin, m_HandsAtJoin;
+        Vector3 m_PositionAtJoin, m_MidAtJoin;
+        int m_Step;
+        bool m_Turning;
+
+        /// <summary>
+        /// XRI turns a two-handed piece by the line between its two attach points. With ray grabs those
+        /// points sit out on the piece, so the piece barely followed the hands and couldn't be stopped at a
+        /// chosen angle. Instead, the piece turns about its own centre by how far the hands turn around each
+        /// other (seen from above), 1.5× and in 15° steps squared to the walls, with a light tick per step;
+        /// moving both hands together carries it.
+        /// </summary>
+        void TwoHandTurn(XRGrabInteractable grab, ref Pose targetPose)
+        {
+            var a = grab.interactorsSelecting[0].transform.position;
+            var b = grab.interactorsSelecting[1].transform.position;
+            var across = b - a;
+            across.y = 0f;
+            var mid = (a + b) * 0.5f;
+            if (across.sqrMagnitude < 1e-4f)
+            {
+                // Hands on top of each other: no direction to read, so hold the last pose.
+                targetPose = new Pose(transform.position, transform.rotation);
+                return;
+            }
+            float hands = Mathf.Atan2(across.x, across.z) * Mathf.Rad2Deg;
+            if (!m_TwoHand)
+            {
+                m_TwoHand = true;
+                m_Turning = false;
+                m_YawAtJoin = transform.eulerAngles.y;
+                m_HandsAtJoin = hands;
+                m_PositionAtJoin = transform.position;
+                m_MidAtJoin = mid;
+                m_Step = int.MinValue;
+            }
+
+            float turned = Mathf.DeltaAngle(m_HandsAtJoin, hands);
+            if (Mathf.Abs(turned) > SnapDeadZone)
+                m_Turning = true;
+            float yaw = m_YawAtJoin;
+            if (m_Turning)
+            {
+                float wallYaw = m_Room != null ? m_Room.WallYaw : 0f;
+                int step = Mathf.RoundToInt((m_YawAtJoin + turned * TurnGain - wallYaw) / SnapStep);
+                if (m_Step != int.MinValue && step != m_Step)
+                    Buzz(0.25f, 0.02f);
+                m_Step = step;
+                yaw = wallYaw + step * SnapStep;
+            }
+
+            var carry = mid - m_MidAtJoin;
+            carry.y = 0f;
+            targetPose = new Pose(m_PositionAtJoin + carry, Quaternion.Euler(0f, yaw, 0f));
         }
 
         // ---- haptics ----------------------------------------------------------------------

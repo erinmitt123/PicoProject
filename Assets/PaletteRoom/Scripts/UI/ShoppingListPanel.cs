@@ -80,7 +80,7 @@ namespace PaletteRoom
 
             var title = UIKit.Label(p, "Title", "Shopping list", 24f, UIKit.TextColor, style: FontStyles.Bold);
             UIKit.Place(title.rectTransform, Pad, Pad, width - 2 * Pad, 32f);
-            var sub = UIKit.Label(p, "Subtitle", "Pinch a picture and drag it into your room, or press + to place it in front of you.",
+            var sub = UIKit.Label(p, "Subtitle", "Drag a picture into your room, or press + to place it in front of you.",
                 11.5f, UIKit.MutedTextColor);
             UIKit.Place(sub.rectTransform, Pad, Pad + 34f, width - 2 * Pad, 16f);
 

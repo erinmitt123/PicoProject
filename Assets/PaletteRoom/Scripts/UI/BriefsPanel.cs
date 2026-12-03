@@ -30,7 +30,7 @@ namespace PaletteRoom
 
             var header = UIKit.Label(p, "Header", "Design briefs", 15f, UIKit.TextColor, style: FontStyles.Bold);
             UIKit.Place(header.rectTransform, Pad, Pad, W - 2 * Pad, HeaderH);
-            var sub = UIKit.Label(p, "Sub", "Pick a goal and design to it. Earn up to three stars, then reveal it to your lookbook.", 10f, UIKit.MutedTextColor);
+            var sub = UIKit.Label(p, "Sub", "Design to a goal and earn up to three stars.", 10f, UIKit.MutedTextColor);
             UIKit.Place(sub.rectTransform, Pad, Pad + HeaderH, W - 2 * Pad, 16f);
 
             var list = UIKit.ScrollGrid(p, "Brief List", Pad, Pad + HeaderH + 18f, W - 2 * Pad, listH, new Vector2(W - 2 * Pad - 16f, CardH), Gap, 1);

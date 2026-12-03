@@ -151,8 +151,7 @@ namespace PaletteRoom
 
             // Optional notices below the start buttons, laid out in Refresh: room-scale boundary, then room scan.
             m_BoundaryNotice = UIKit.Label(home, "Boundary Notice",
-                "Palette Room is made for walking around your room, but your headset has a stationary boundary. " +
-                "Set up a custom (room-scale) boundary in the PICO boundary settings, then come back.",
+                "Palette Room needs a room-scale boundary. Set one up in PICO boundary settings, then come back.",
                 19f, UIKit.TextColor);
             m_BoundaryNotice.enableAutoSizing = true;
             m_BoundaryNotice.fontSizeMin = 15f;
@@ -685,14 +684,14 @@ namespace PaletteRoom
                 if (m_SkipFrom == SkipFrom.LookAround)
                 {
                     m_SkipTitle.Localize("Skip the look-around?");
-                    m_SkipBody.Localize("Furniture is placed around what the headset has seen. Without a look around, pieces may land in your real furniture, so the experience will be less accurate. You can still move pieces by hand.");
+                    m_SkipBody.Localize("Without it, pieces may land in your real furniture. You can still move them by hand.");
                     m_SkipConfirmLabel.Localize("Skip anyway");
                     m_SkipBackLabel.Localize("Keep looking");
                 }
                 else
                 {
                     m_SkipTitle.Localize("Continue without a room scan?");
-                    m_SkipBody.Localize("Without a scan, Palette Room can't see your walls or real furniture, so pieces may be placed through them and the experience will be less accurate. You can still move pieces by hand.");
+                    m_SkipBody.Localize("Without it, pieces may go through your walls and furniture. You can still move them by hand.");
                     m_SkipConfirmLabel.Localize("Continue anyway");
                     m_SkipBackLabel.Localize("Go back");
                 }
@@ -732,9 +731,9 @@ namespace PaletteRoom
             if (capturing)
                 m_ScanNotice.Localize("Scanning your room in PICO room set-up…");
             else if (m_ScanFailed)
-                m_ScanNotice.Localize("The room scan didn't finish. Try again, or start without it (furniture placement will be less accurate).");
+                m_ScanNotice.Localize("The room scan didn't finish. Try again, or continue without it.");
             else
-                m_ScanNotice.Localize("Scan your room so furniture fits around your walls and real furniture.");
+                m_ScanNotice.Localize("Scan your room so furniture fits around it.");
             // While scanning, the button lets the user carry on without it, in case the scan never comes back.
             m_ScanButton.GetComponentInChildren<TextMeshProUGUI>().Localize(capturing ? "Continue without scanning" : "Scan my room");
 

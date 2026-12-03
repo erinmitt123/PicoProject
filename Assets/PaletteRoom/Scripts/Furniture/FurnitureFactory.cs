@@ -75,11 +75,44 @@ namespace PaletteRoom
         Material Upholstery => Pick(m_Library != null ? m_Library.upholstery : null);
         Material Rug => Pick(m_Library != null ? m_Library.rugWeave : null);
         Material Paint => Pick(m_Library != null ? m_Library.paint : null);
-        Material Oak => Pick(m_Library != null ? m_Library.oak : null);
-        Material Metal => Pick(m_Library != null ? m_Library.metal : null);
         Material Bulb => Pick(m_Library != null ? m_Library.bulb : null);
 
         Material Pick(Material m) => m != null ? m : m_Fallback;
+
+        // ---- style -----------------------------------------------------------------------------
+
+        /// <summary>The look new pieces are built in (wood, metal, legs); see <see cref="FurnitureStyle"/>.</summary>
+        public FurnitureStyle Style { get; set; }
+
+        StyleLook Look => FurnitureStyles.Look(Style);
+
+        readonly Dictionary<FurnitureStyle, Material> m_Woods = new Dictionary<FurnitureStyle, Material>();
+        readonly Dictionary<FurnitureStyle, Material> m_Metals = new Dictionary<FurnitureStyle, Material>();
+
+        /// <summary>The style's wood: the library's oak, toned (walnut, smoked oak…).</summary>
+        Material Oak => Styled(m_Woods, Pick(m_Library != null ? m_Library.oak : null), Look.wood, Look.woodSmoothness, -1f, "Wood");
+
+        /// <summary>The style's metal (dark steel, brass, black…).</summary>
+        Material Metal => Styled(m_Metals, Pick(m_Library != null ? m_Library.metal : null), Look.metal, Look.metalSmoothness, Look.metalMetallic, "Metal");
+
+        /// <summary>What legs are made of: wood, or the metal for steel-legged styles.</summary>
+        Material LegMaterial => Look.MetalLegs ? Metal : Oak;
+
+        Material Styled(Dictionary<FurnitureStyle, Material> cache, Material source, Color tint, float smoothness, float metallic, string what)
+        {
+            if (Style == FurnitureStyle.Scandinavian && what == "Wood")
+                return source; // the oak as scanned
+            if (cache.TryGetValue(Style, out var m) && m != null)
+                return m;
+            m = new Material(source) { name = $"{Look.name} {what}" };
+            m.SetColor("_BaseColor", tint);
+            if (m.HasProperty("_Smoothness"))
+                m.SetFloat("_Smoothness", smoothness);
+            if (metallic >= 0f && m.HasProperty("_Metallic"))
+                m.SetFloat("_Metallic", metallic);
+            cache[Style] = m;
+            return m;
+        }
 
         /// <summary>Builds the catalog's default size of <paramref name="kind"/>.</summary>
         public FurnitureItem Create(FurnitureKind kind, Transform parent) =>
@@ -187,9 +220,8 @@ namespace PaletteRoom
                 float chaiseW = pitch + arm;
                 float cx = -width / 2f + chaiseW / 2f;
                 body.Add(Part.Box(new Vector3(cx, legs + 0.11f, depth / 2f + extra / 2f), new Vector3(chaiseW, 0.22f, extra + 0.02f), 0.04f));
-                var leg = MeshKit.TaperedLeg(legs, 0.022f, 0.015f);
-                legParts.Add(new Part(leg, new Vector3(-width / 2f + 0.07f, 0f, depth / 2f + extra - 0.08f), Quaternion.identity));
-                legParts.Add(new Part(leg, new Vector3(-width / 2f + chaiseW - 0.07f, 0f, depth / 2f + extra - 0.08f), Quaternion.identity));
+                legParts.Add(Leg(new Vector3(-width / 2f + 0.07f, 0f, depth / 2f + extra - 0.08f), legs, 0.022f, 0.015f));
+                legParts.Add(Leg(new Vector3(-width / 2f + chaiseW - 0.07f, 0f, depth / 2f + extra - 0.08f), legs, 0.022f, 0.015f));
 
                 // Two floor footprints keep the L's notch usable (a coffee table can tuck in).
                 b.AddCollider(new Vector3(0f, 0.45f, 0f), new Vector3(width, 0.9f, depth));
@@ -197,7 +229,7 @@ namespace PaletteRoom
             }
             b.Zone("Frame", ZoneColorSource.ItemRole, PaletteSlot.Dominant, Upholstery, body.ToArray());
             b.Zone("Cushions", ZoneColorSource.ItemRole, PaletteSlot.Dominant, Upholstery, cushions.ToArray());
-            b.Zone("Legs", ZoneColorSource.Fixed, PaletteSlot.Neutral, Oak, legParts.ToArray());
+            b.Zone("Legs", ZoneColorSource.Fixed, PaletteSlot.Neutral, LegMaterial, legParts.ToArray());
         }
 
         void CoffeeTable(Builder b, FurnitureVariant v)
@@ -209,7 +241,7 @@ namespace PaletteRoom
                 Part.Box(new Vector3(0f, height - top / 2f, 0f), new Vector3(length, top, depth), 0.012f));
             b.Zone("Shelf", ZoneColorSource.Slot, PaletteSlot.Neutral, Paint,
                 Part.Box(new Vector3(0f, 0.17f, 0f), new Vector3(length - 2f * inset, 0.02f, depth - 2f * inset), 0.006f));
-            b.Zone("Legs", ZoneColorSource.Fixed, PaletteSlot.Neutral, Oak, Legs(length / 2f - inset, depth / 2f - inset, height - top, 0.024f, 0.017f));
+            b.Zone("Legs", ZoneColorSource.Fixed, PaletteSlot.Neutral, LegMaterial, Legs(length / 2f - inset, depth / 2f - inset, height - top, 0.024f, 0.017f));
         }
 
         void RugPiece(Builder b, FurnitureVariant v)
@@ -380,16 +412,61 @@ namespace PaletteRoom
                 new Part(MeshKit.RoundedBox(size, radius, puff), centre, rotation ?? Quaternion.identity);
         }
 
-        static Part[] Legs(float halfX, float halfZ, float height, float topRadius, float bottomRadius)
+        /// <summary>Four legs at the corners of a rectangle, in the current style.</summary>
+        Part[] Legs(float halfX, float halfZ, float height, float topRadius, float bottomRadius) => new[]
         {
-            var leg = MeshKit.TaperedLeg(height, topRadius, bottomRadius);
-            return new[]
+            Leg(new Vector3(halfX, 0f, halfZ), height, topRadius, bottomRadius),
+            Leg(new Vector3(-halfX, 0f, halfZ), height, topRadius, bottomRadius),
+            Leg(new Vector3(halfX, 0f, -halfZ), height, topRadius, bottomRadius),
+            Leg(new Vector3(-halfX, 0f, -halfZ), height, topRadius, bottomRadius),
+        };
+
+        /// <summary>
+        /// One leg standing at <paramref name="foot"/> (on the floor) and reaching <paramref name="height"/>,
+        /// shaped by the style: tapered, splayed outward, a square post, a thin steel bar, or turned.
+        /// </summary>
+        Part Leg(Vector3 foot, float height, float topRadius, float bottomRadius)
+        {
+            switch (Look.legs)
             {
-                new Part(leg, new Vector3(halfX, 0f, halfZ), Quaternion.identity),
-                new Part(leg, new Vector3(-halfX, 0f, halfZ), Quaternion.identity),
-                new Part(leg, new Vector3(halfX, 0f, -halfZ), Quaternion.identity),
-                new Part(leg, new Vector3(-halfX, 0f, -halfZ), Quaternion.identity),
-            };
+                case LegShape.Splayed:
+                {
+                    // Tipped out from the piece's centre by 10°, kept to the same height; the foot moves out
+                    // and the top stays tucked under the piece.
+                    const float splay = 10f;
+                    var outward = new Vector3(foot.x, 0f, foot.z);
+                    outward = outward.sqrMagnitude > 1e-6f ? outward.normalized : Vector3.forward;
+                    var axis = Vector3.Cross(Vector3.up, outward);
+                    float length = height / Mathf.Cos(splay * Mathf.Deg2Rad);
+                    var top = foot + Vector3.up * height;
+                    var start = top - Quaternion.AngleAxis(-splay, axis) * Vector3.up * length;
+                    return new Part(MeshKit.TaperedLeg(length, topRadius * 1.05f, bottomRadius * 0.8f), start, Quaternion.AngleAxis(-splay, axis));
+                }
+                case LegShape.Square:
+                {
+                    float side = Mathf.Max(0.035f, topRadius * 2.2f);
+                    return Part.Box(foot + Vector3.up * height / 2f, new Vector3(side, height, side), side * 0.12f);
+                }
+                case LegShape.Steel:
+                {
+                    const float bar = 0.018f;
+                    return Part.Box(foot + Vector3.up * height / 2f, new Vector3(bar, height, bar), 0.002f);
+                }
+                case LegShape.Turned:
+                {
+                    // A lathe-turned leg: a bead near the top, a swelling belly, a narrow ankle.
+                    float r = Mathf.Max(topRadius, 0.016f);
+                    var profile = new[]
+                    {
+                        new Vector2(0f, 0f), new Vector2(r * 0.7f, 0f), new Vector2(r * 0.6f, height * 0.12f),
+                        new Vector2(r * 1.15f, height * 0.45f), new Vector2(r * 0.75f, height * 0.75f),
+                        new Vector2(r * 1.2f, height * 0.85f), new Vector2(r, height), new Vector2(0f, height),
+                    };
+                    return new Part(MeshKit.Lathe(profile, 16), foot, Quaternion.identity);
+                }
+                default:
+                    return new Part(MeshKit.TaperedLeg(height, topRadius, bottomRadius), foot, Quaternion.identity);
+            }
         }
 
         static Mesh s_Sphere, s_Cylinder;

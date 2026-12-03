@@ -71,7 +71,7 @@ namespace PaletteRoom
                 Part.Box(new Vector3(0f, h - top - 0.24f, -d / 2f + inset + 0.01f), new Vector3(apronW, 0.3f, 0.016f), 0.004f));
             b.Zone("Knob", ZoneColorSource.Fixed, PaletteSlot.Neutral, Metal,
                 new Part(Sphere(), new Vector3(0f, h - top - apron / 2f, d / 2f - inset + 0.012f), Quaternion.identity, Vector3.one * 0.022f));
-            b.Zone("Legs", ZoneColorSource.Fixed, PaletteSlot.Neutral, Oak, Legs(w / 2f - inset, d / 2f - inset, h - top, 0.024f, 0.016f));
+            b.Zone("Legs", ZoneColorSource.Fixed, PaletteSlot.Neutral, LegMaterial, Legs(w / 2f - inset, d / 2f - inset, h - top, 0.024f, 0.016f));
         }
 
         void Chair(Builder b, FurnitureVariant v, bool desk)
@@ -125,7 +125,7 @@ namespace PaletteRoom
                 Part.Box(new Vector3(0f, h - top / 2f, 0f), new Vector3(w, top, d), 0.012f));
             b.Zone("Apron", ZoneColorSource.Slot, PaletteSlot.Neutral, Paint,
                 Part.Box(new Vector3(0f, h - top - 0.04f, 0f), new Vector3(w - 0.16f, 0.08f, d - 0.16f), 0.006f));
-            b.Zone("Legs", ZoneColorSource.Fixed, PaletteSlot.Neutral, Oak, Legs(w / 2f - 0.08f, d / 2f - 0.08f, h - top, 0.03f, 0.02f));
+            b.Zone("Legs", ZoneColorSource.Fixed, PaletteSlot.Neutral, LegMaterial, Legs(w / 2f - 0.08f, d / 2f - 0.08f, h - top, 0.03f, 0.02f));
         }
 
         void Ottoman(Builder b, FurnitureVariant v)
@@ -145,7 +145,7 @@ namespace PaletteRoom
             const float legs = 0.08f;
             b.Zone("Cushion", ZoneColorSource.ItemRole, PaletteSlot.Accent, Upholstery,
                 Part.Box(new Vector3(0f, legs + (h - legs) / 2f, 0f), new Vector3(w, h - legs, d), 0.05f, 0.012f));
-            b.Zone("Legs", ZoneColorSource.Fixed, PaletteSlot.Neutral, Oak, Legs(w / 2f - 0.06f, d / 2f - 0.06f, legs, 0.018f, 0.014f));
+            b.Zone("Legs", ZoneColorSource.Fixed, PaletteSlot.Neutral, LegMaterial, Legs(w / 2f - 0.06f, d / 2f - 0.06f, legs, 0.018f, 0.014f));
         }
 
         void Bench(Builder b, FurnitureVariant v)
@@ -174,7 +174,7 @@ namespace PaletteRoom
                 Part.Box(new Vector3(0f, h - top / 2f, 0f), new Vector3(w, top, d), 0.01f));
             b.Zone("Shelf", ZoneColorSource.Slot, PaletteSlot.Accent, Paint,
                 Part.Box(new Vector3(0f, 0.2f, 0f), new Vector3(w - 0.1f, 0.02f, d - 0.06f), 0.006f));
-            b.Zone("Legs", ZoneColorSource.Fixed, PaletteSlot.Neutral, Oak, Legs(w / 2f - 0.04f, d / 2f - 0.04f, h - top, 0.02f, 0.014f));
+            b.Zone("Legs", ZoneColorSource.Fixed, PaletteSlot.Neutral, LegMaterial, Legs(w / 2f - 0.04f, d / 2f - 0.04f, h - top, 0.02f, 0.014f));
         }
 
         void Drawers(Builder b, FurnitureVariant v, int columns, int rows)
@@ -199,7 +199,7 @@ namespace PaletteRoom
             }
             b.Zone("Drawer Fronts", ZoneColorSource.Slot, PaletteSlot.Accent, Paint, fronts.ToArray());
             b.Zone("Knobs", ZoneColorSource.Fixed, PaletteSlot.Neutral, Metal, knobs.ToArray());
-            b.Zone("Legs", ZoneColorSource.Fixed, PaletteSlot.Neutral, Oak, Legs(w / 2f - 0.05f, d / 2f - 0.05f, legs, 0.02f, 0.015f));
+            b.Zone("Legs", ZoneColorSource.Fixed, PaletteSlot.Neutral, LegMaterial, Legs(w / 2f - 0.05f, d / 2f - 0.05f, legs, 0.02f, 0.015f));
         }
 
         void MediaConsole(Builder b, FurnitureVariant v)
@@ -228,7 +228,7 @@ namespace PaletteRoom
             float cubbyX = -w / 2f + wall + dw / 2f + (doors / 2) * (dw + gap);
             b.Zone("Cubby", ZoneColorSource.Slot, PaletteSlot.Accent, Paint,
                 Part.Box(new Vector3(cubbyX, legs + bodyH / 2f, d / 2f - 0.15f), new Vector3(dw, bodyH - 2f * wall, 0.01f), 0.003f));
-            b.Zone("Legs", ZoneColorSource.Fixed, PaletteSlot.Neutral, Oak, Legs(w / 2f - 0.06f, d / 2f - 0.06f, legs, 0.022f, 0.016f));
+            b.Zone("Legs", ZoneColorSource.Fixed, PaletteSlot.Neutral, LegMaterial, Legs(w / 2f - 0.06f, d / 2f - 0.06f, legs, 0.022f, 0.016f));
         }
 
         void TableLamp(Builder b, FurnitureVariant v)

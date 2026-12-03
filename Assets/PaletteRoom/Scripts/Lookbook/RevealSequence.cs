@@ -36,8 +36,9 @@ namespace PaletteRoom
             m_Palettes = palettes;
             m_Head = eventCamera.transform;
             m_Panels = panels;
+            // The shadow-casting directional light is the key (the fill casts none).
             foreach (var light in FindObjectsByType<Light>(FindObjectsSortMode.None))
-                if (light.type == LightType.Directional)
+                if (light.type == LightType.Directional && (m_KeyLight == null || light.shadows != LightShadows.None))
                     m_KeyLight = light;
             BuildToast(eventCamera);
         }
@@ -247,9 +248,9 @@ namespace PaletteRoom
                 star.gameObject.SetActive(entry.briefId != null);
             UIKit.SetStars(m_ToastStars, entry.stars);
             if (entry.briefId != null)
-                m_ToastBody.Localize("Saved to your lookbook with the {0} palette. Open the lookbook from the dock to see your rooms.", Loc.Arg(entry.paletteName));
+                m_ToastBody.Localize("Saved with the {0} palette.", Loc.Arg(entry.paletteName));
             else
-                m_ToastBody.Localize("{0} pieces in the {1} palette. Open the lookbook from the dock to see your rooms.", entry.pieces.Count, Loc.Arg(entry.paletteName));
+                m_ToastBody.Localize("{0} pieces · {1} palette", entry.pieces.Count, Loc.Arg(entry.paletteName));
             m_Toast.gameObject.SetActive(true);
             UIKit.PlaceInFront(m_Toast, m_Head, 1.1f, -0.25f);
             if (m_HideToast != null)

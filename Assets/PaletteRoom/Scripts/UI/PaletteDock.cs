@@ -67,7 +67,7 @@ namespace PaletteRoom
         const float RailSpacing = 0.025f;
         static readonly Color PaletteWood = new Color(0.95f, 0.91f, 0.84f, 0.96f);
 
-        readonly Image[] m_Dabs = new Image[5];
+        readonly Image[] m_Dabs = new Image[Slots.Length];
 
         public void Build(Camera eventCamera, PaletteManager palettes, FloorTapCalibrator calibrator)
         {
@@ -170,14 +170,18 @@ namespace PaletteRoom
             board.color = PaletteWood;
             UIKit.Stretch(board.rectTransform);
 
-            const float dab = 30f;
+            // One dab per palette color, spread evenly from the top down to the thumb hole, so no gap
+            // above the hole reads as an empty sixth well.
+            const float dab = 30f, firstY = 28f;
             float[] wobble = { 0f, 5f, -3f, 4f, -2f };
+            float lastY = HoleCentre(height).y - HoleRadius - 14f - dab;
+            float spacing = (lastY - firstY) / (m_Dabs.Length - 1);
             for (int i = 0; i < m_Dabs.Length; i++)
             {
                 float size = dab + (i % 2 == 0 ? 2f : -2f);
                 m_Dabs[i] = UIKit.Edge(UIKit.Panel(board.transform, $"Paint {i + 1}", Color.white, size / 2f));
                 m_Dabs[i].raycastTarget = false;
-                UIKit.Place(m_Dabs[i].rectTransform, Margin / 2f - size / 2f + wobble[i], 28f + i * 44f, size, size);
+                UIKit.Place(m_Dabs[i].rectTransform, Margin / 2f - size / 2f + wobble[i % wobble.Length], firstY + i * spacing, size, size);
             }
             RefreshDabs();
             m_Palettes.PaletteChanged += _ => RefreshDabs();

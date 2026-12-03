@@ -79,6 +79,9 @@ namespace PaletteRoom
             // Look and pinch where the headset tracks the eyes; hand rays otherwise.
             gameObject.AddComponent<GazePinch>().Setup(m_Camera.transform);
 
+            // Warm key, cool fill, neutral ambient, and shadows on the real floor.
+            gameObject.AddComponent<RoomLighting>().Setup(room, m_Floor);
+
             m_Scene = GetComponent<SceneObstacles>();
             m_Scanner = gameObject.AddComponent<RoomScanner>();
             welcomePanel.Build(m_Camera, m_Floor, m_Calibrator, m_Scene, m_Scanner);
@@ -352,8 +355,8 @@ namespace PaletteRoom
         void RequestExit()
         {
             string body = RoomIsEmpty()
-                ? "Are you sure you want to leave? Your palettes, color wheel colors and lookbook are saved on the headset."
-                : "Are you sure you want to leave? Your palettes, color wheel colors and lookbook are saved, and this room will be waiting under Continue last room.";
+                ? "Your palettes and lookbook are saved."
+                : "Your palettes and lookbook are saved. This room will be under Continue last room.";
             m_Confirm.Show("Exit Palette Room?", body, "Exit", ExitExperience);
         }
 

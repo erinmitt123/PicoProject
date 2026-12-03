@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using ByteDance.PICO.XR;
 using UnityEngine;
+using UnityEngine.XR.Interaction.Toolkit.Filtering;
 using UnityEngine.XR.Interaction.Toolkit.Inputs;
 using UnityEngine.XR.Interaction.Toolkit.Interactors;
 using UnityEngine.XR.Interaction.Toolkit.Interactors.Casters;
@@ -24,6 +25,8 @@ namespace PaletteRoom
     {
         const float SwingGain = 1.6f;
         const float RetrySeconds = 2f;
+        /// <summary>Degrees across the gaze ray's selection cone (XRI's default is 3).</summary>
+        const float GazeConeAngle = 6f;
 
         public static GazePinch Instance { get; private set; }
 
@@ -53,6 +56,9 @@ namespace PaletteRoom
             public Transform handOrigin;
             public Transform gazeOrigin;
             public bool stabilization;
+            public FrontMostTargetFilter frontMost;
+            public IXRTargetFilter previousFilter;
+            public float coneAngle;
             public readonly List<CurveVisualController> visuals = new List<CurveVisualController>();
             public bool pressed;
             public LineRenderer ray;
@@ -294,6 +300,19 @@ namespace PaletteRoom
             d.stabilization = d.caster.enableStabilization;
             d.caster.enableStabilization = false; // the gaze is smoothed here
             d.caster.castOrigin = d.gazeOrigin;
+            // Gaze lands a degree or two off what the user looks at: a slightly wider cone, and the piece
+            // in front wins over the one the ray happens to land on behind it.
+            if (d.caster is CurveInteractionCaster curve)
+            {
+                d.coneAngle = curve.coneCastAngle;
+                curve.coneCastAngle = Mathf.Max(curve.coneCastAngle, GazeConeAngle);
+            }
+            d.frontMost ??= new FrontMostTargetFilter(d.gazeOrigin);
+            if (!ReferenceEquals(d.interactor.targetFilter, d.frontMost))
+            {
+                d.previousFilter = d.interactor.targetFilter;
+                d.interactor.targetFilter = d.frontMost;
+            }
             d.pressed = false;
             foreach (var v in d.visuals)
             {
@@ -309,6 +328,10 @@ namespace PaletteRoom
                 return;
             d.caster.castOrigin = d.handOrigin;
             d.caster.enableStabilization = d.stabilization;
+            if (d.caster is CurveInteractionCaster curve)
+                curve.coneCastAngle = d.coneAngle;
+            if (d.interactor != null && ReferenceEquals(d.interactor.targetFilter, d.frontMost))
+                d.interactor.targetFilter = d.previousFilter;
             d.pressed = false;
             foreach (var v in d.visuals)
                 if (v != null)

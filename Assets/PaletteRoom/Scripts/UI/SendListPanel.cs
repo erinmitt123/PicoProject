@@ -184,15 +184,15 @@ namespace PaletteRoom
             {
                 case ListSender.Outcome.Opened:
                     if (app == "share")
-                        m_Status.Localize("Pick an app to send it with. (The list is also copied.)");
+                        m_Status.Localize("Pick an app to send it. The list is also copied.");
                     else
-                        m_Status.Localize("Opened your {0} app with the list filled in — press send there. (Also copied.)", Loc.Arg(app));
+                        m_Status.Localize("Opened {0}. Press send there. The list is also copied.", Loc.Arg(app));
                     break;
                 case ListSender.Outcome.Invalid:
                     m_Status.Localize("Enter a phone number (at least 7 digits) or an email address.");
                     break;
                 default:
-                    m_Status.Localize("No app on this headset can send it, so it's copied to the clipboard and saved to {0}.", saved);
+                    m_Status.Localize("No app here can send it. Copied, and saved to {0}.", saved);
                     break;
             }
             Debug.Log($"[PaletteRoom] Room list: {outcome} ({app}); saved to {saved}.");

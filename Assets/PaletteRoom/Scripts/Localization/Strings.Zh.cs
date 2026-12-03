@@ -25,12 +25,12 @@ namespace PaletteRoom
             ["Start a new room"] = "开始新房间",
             ["Try a sample room"] = "试试样板间",
             ["Settings"] = "设置",
-            ["Palette Room is made for walking around your room, but your headset has a stationary boundary. Set up a custom (room-scale) boundary in the PICO boundary settings, then come back."] =
-                "调色间需要在房间里走动使用，但你的头显当前是原地边界。请在 PICO 边界设置中设定自定义（房间规模）边界，然后再回来。",
+            ["Palette Room needs a room-scale boundary. Set one up in PICO boundary settings, then come back."] =
+                "调色间需要房间规模边界。请在 PICO 边界设置中设定，然后再回来。",
             ["I've set it up, check again"] = "我已设置好，再检查一次",
             ["Scan my room"] = "扫描我的房间",
             ["Scanning your room in PICO room set-up…"] = "正在 PICO 房间设置中扫描你的房间…",
-            ["Scan your room so furniture fits around your walls and real furniture."] = "扫描你的房间，让家具贴合墙壁和真实家具摆放。",
+            ["Scan your room so furniture fits around it."] = "扫描房间，让家具贴合摆放。",
             ["Set your floor height"] = "设置地面高度",
             ["Furniture stands on your real floor, so Palette Room needs to know where it is."] = "家具会立在你的真实地面上，所以调色间需要知道地面在哪里。",
             ["Reach down, touch the floor with your hand, and pinch your thumb and finger together.\n\nOr point at the floor and pinch. With a controller, pull the trigger."] =
@@ -45,26 +45,26 @@ namespace PaletteRoom
             ["Cancel"] = "取消",
             ["Skip"] = "跳过",
             ["Skip the look-around?"] = "跳过环顾？",
-            ["Furniture is placed around what the headset has seen. Without a look around, pieces may land in your real furniture, so the experience will be less accurate. You can still move pieces by hand."] =
-                "家具会根据头显看到的内容摆放。如果不环顾房间，家具可能会和你的真实家具重叠，体验会不够精确。你仍然可以手动移动家具。",
+            ["Without it, pieces may land in your real furniture. You can still move them by hand."] =
+                "不环顾的话，家具可能会和你的真实家具重叠。你仍然可以手动移动它们。",
             ["Skip anyway"] = "仍然跳过",
             ["Keep looking"] = "继续环顾",
             ["Continue without a room scan?"] = "不扫描房间就继续？",
-            ["Without a scan, Palette Room can't see your walls or real furniture, so pieces may be placed through them and the experience will be less accurate. You can still move pieces by hand."] =
-                "没有扫描，调色间就看不到你的墙壁和真实家具，家具可能会穿过它们摆放，体验会不够精确。你仍然可以手动移动家具。",
+            ["Without it, pieces may go through your walls and furniture. You can still move them by hand."] =
+                "不扫描的话，家具可能会穿过墙壁和真实家具。你仍然可以手动移动它们。",
             ["Continue anyway"] = "仍然继续",
             ["Go back"] = "返回",
             ["Continue without scanning"] = "不扫描，直接继续",
-            ["The room scan didn't finish. Try again, or start without it (furniture placement will be less accurate)."] =
-                "房间扫描没有完成。请重试，或不扫描直接开始（家具摆放会不够精确）。",
+            ["The room scan didn't finish. Try again, or continue without it."] =
+                "房间扫描没有完成。请重试，或不扫描继续。",
             ["Confirm"] = "确认",
             ["OK"] = "好的",
             ["Exit"] = "退出",
             ["Exit Palette Room?"] = "退出调色间？",
-            ["Are you sure you want to leave? Your palettes, color wheel colors and lookbook are saved on the headset."] =
-                "确定要离开吗？你的配色方案、色轮颜色和作品集都已保存在头显上。",
-            ["Are you sure you want to leave? Your palettes, color wheel colors and lookbook are saved, and this room will be waiting under Continue last room."] =
-                "确定要离开吗？你的配色方案、色轮颜色和作品集都已保存，这个房间会在“继续上次的房间”中等你。",
+            ["Your palettes and lookbook are saved."] =
+                "你的配色方案和作品集都已保存。",
+            ["Your palettes and lookbook are saved. This room will be under Continue last room."] =
+                "你的配色方案和作品集都已保存。这个房间会在“继续上次的房间”中。",
             ["This room doesn't fit here"] = "这个房间放不下",
             ["\"{0}\" was made for a different space. {1}"] = "“{0}”是为另一个空间设计的。{1}",
             ["It doesn't fit around the walls and furniture here."] = "它无法避开这里的墙壁和家具。",
@@ -152,19 +152,19 @@ namespace PaletteRoom
             ["Ocean Tonal"] = "海洋同色系",
 
             // ---- color wheel ------------------------------------------------------------------------
-            ["Point at the wheel and pinch or pull the trigger to pick a color."] = "指向色轮，捏合或扣动扳机来选取颜色。",
+            ["Pinch the wheel to pick a color."] = "捏合色轮来选取颜色。",
             ["Colors that go with it"] = "与之相配的颜色",
-            ["Your palette · tap a color, then pick on the wheel to set it"] = "你的配色 · 点选一个颜色，再在色轮上选取来设定它",
+            ["Your palette"] = "你的配色",
             ["Clear set colors"] = "清除已设颜色",
             ["{0} · set"] = "{0} · 已设",
-            ["Picking {0}. Tap another swatch to set more colors."] = "正在选取{0}。点选其他色块可设定更多颜色。",
-            ["Picking {0}. Suggestions keep your set color when it fits."] = "正在选取{0}。建议会在合适时保留你设定的颜色。",
-            ["Picking {0}. Suggestions keep all {1} set colors when they fit."] = "正在选取{0}。建议会在合适时保留全部 {1} 个已设颜色。",
+            ["Picking {0}"] = "正在选取{0}",
+            ["Picking {0} · keeps your set color"] = "正在选取{0} · 保留你设定的颜色",
+            ["Picking {0} · keeps your {1} set colors"] = "正在选取{0} · 保留你设定的 {1} 个颜色",
             ["Replaces {0}"] = "替换{0}",
             ["Keeps your colors"] = "保留你的颜色",
 
             // ---- shopping list ----------------------------------------------------------------------
-            ["Pinch a picture and drag it into your room, or press + to place it in front of you."] = "捏住图片并拖到房间里，或按 + 放在你面前。",
+            ["Drag a picture into your room, or press + to place it in front of you."] = "把图片拖到房间里，或按 + 放在你面前。",
             ["1 item"] = "1 件",
             ["{0} items"] = "{0} 件",
             ["Close"] = "关闭",
@@ -276,7 +276,7 @@ namespace PaletteRoom
             ["Retro"] = "复古款",
 
             // ---- furniture: parts (piece colors) ------------------------------------------------------
-            ["Pick a color for each part. Auto follows the palette's 60-30-10 balance."] = "为每个部分选择颜色。“自动”遵循配色方案的 60-30-10 比例。",
+            ["Pick a color for each part."] = "为每个部分选择颜色。",
             ["Auto"] = "自动",
             ["Reset to palette"] = "恢复为配色方案",
             ["Turn the music off"] = "关闭音乐",
@@ -338,7 +338,7 @@ namespace PaletteRoom
             ["part:Finish"] = "饰面", // a painted surface; the button "Finish" means done
 
             // ---- design briefs ------------------------------------------------------------------------
-            ["Pick a goal and design to it. Earn up to three stars, then reveal it to your lookbook."] = "选择一个目标并按它来设计。最多可获得三颗星，然后揭晓并存入作品集。",
+            ["Design to a goal and earn up to three stars."] = "按目标来设计，最多可获得三颗星。",
             ["Level {0} · {1}"] = "第 {0} 关 · {1}",
             ["Needs {0} · {1} · {2} pieces max"] = "需要：{0} · {1} · 最多 {2} 件",
             ["Start"] = "开始",
@@ -367,12 +367,12 @@ namespace PaletteRoom
             // ---- lookbook, reveal, sending ------------------------------------------------------------
             ["Reveal & save this room"] = "揭晓并保存这个房间",
             ["Add furniture to reveal & save a room"] = "添加家具后即可揭晓并保存房间",
-            ["No rooms yet. Finish a design brief, or reveal the room you're in, to start your lookbook."] = "还没有房间。完成一个设计任务，或揭晓你所在的房间，来开始你的作品集。",
+            ["No rooms yet. Finish a design brief or reveal this room."] = "还没有房间。完成一个设计任务或揭晓这个房间。",
             ["{0} · {1} pieces · {2}"] = "{0} · {1} 件 · {2}",
             ["Send list"] = "发送清单",
             ["Saved to your lookbook"] = "已存入作品集",
-            ["Saved to your lookbook with the {0} palette. Open the lookbook from the dock to see your rooms."] = "已使用“{0}”配色存入作品集。从面板打开作品集即可查看你的房间。",
-            ["{0} pieces in the {1} palette. Open the lookbook from the dock to see your rooms."] = "{0} 件家具，“{1}”配色。从面板打开作品集即可查看你的房间。",
+            ["Saved with the {0} palette."] = "已使用“{0}”配色保存。",
+            ["{0} pieces · {1} palette"] = "{0} 件 · “{1}”配色",
             ["Send the list for \"{0}\""] = "发送“{0}”的清单",
             ["Send to a phone number or email address"] = "发送到手机号码或电子邮箱",
             ["e.g. you@example.com or 555 123 4567"] = "例如 you@example.com 或 138 0000 0000",
@@ -382,22 +382,22 @@ namespace PaletteRoom
             ["space"] = "空格",
             ["Delete"] = "删除",
             ["Clear"] = "清空",
-            ["Pick an app to send it with. (The list is also copied.)"] = "选择一个应用来发送。（清单也已复制。）",
-            ["Opened your {0} app with the list filled in — press send there. (Also copied.)"] = "已打开你的{0}应用并填好清单——请在那里点发送。（也已复制。）",
+            ["Pick an app to send it. The list is also copied."] = "选择一个应用来发送。清单也已复制。",
+            ["Opened {0}. Press send there. The list is also copied."] = "已打开{0}。请在那里点发送。清单也已复制。",
             ["email"] = "邮件",
             ["messages"] = "短信",
             ["Enter a phone number (at least 7 digits) or an email address."] = "请输入手机号码（至少 7 位）或电子邮箱。",
-            ["No app on this headset can send it, so it's copied to the clipboard and saved to {0}."] = "这台头显上没有可以发送的应用，所以已复制到剪贴板并保存到 {0}。",
+            ["No app here can send it. Copied, and saved to {0}."] = "这里没有可以发送的应用。已复制，并保存到 {0}。",
 
             // ---- room color match -------------------------------------------------------------------
             ["One moment…"] = "稍等…",
             ["Matching to your room…"] = "正在匹配你的房间…",
-            ["Reading the colors around you to pick the palette that suits this room."] = "正在读取你周围的颜色，为这个房间挑选合适的配色。",
-            ["Using palette that matches colors in this room:"] = "正在使用与这个房间颜色相配的配色：",
+            ["Reading your room's colors."] = "正在读取房间的颜色。",
+            ["Matched to your room"] = "已匹配你的房间",
             ["The room"] = "这个房间",
             ["The emulator's room"] = "模拟器的房间",
-            ["{0} palette · {1} reads mostly {2} ({3}), so this is the closest of {4} palettes. Pick another anytime from the dock."] =
-                "{0}配色 · {1}主要是{2}（{3}），所以这是 {4} 个配色中最接近的。随时可以在面板中换一个。",
+            ["{0} · {1} is mostly {2} ({3})"] =
+                "{0} · {1}主要是{2}（{3}）",
             ["Couldn't match this room's colors"] = "无法匹配这个房间的颜色",
             ["The headset camera isn't available here, so this is the default palette. Pick another anytime from the dock."] = "这里无法使用头显摄像头，所以使用默认配色。随时可以在面板中换一个。",
 

@@ -48,7 +48,7 @@ namespace PaletteRoom
 
             m_Title = UIKit.Label(m_Body, "Title", string.Empty, 18f, UIKit.TextColor, style: FontStyles.Bold);
             UIKit.Place(m_Title.rectTransform, Pad, Pad, W - 2 * Pad, 24f);
-            m_Subtitle = UIKit.Label(m_Body, "Subtitle", "Pick a color for each part. Auto follows the palette's 60-30-10 balance.", 10f, UIKit.MutedTextColor);
+            m_Subtitle = UIKit.Label(m_Body, "Subtitle", "Pick a color for each part.", 10f, UIKit.MutedTextColor);
             UIKit.Place(m_Subtitle.rectTransform, Pad, Pad + 26f, W - 2 * Pad, 14f);
 
             m_Palettes.PaletteChanged += _ => Refresh();

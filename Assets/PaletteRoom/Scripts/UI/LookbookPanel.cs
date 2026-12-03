@@ -47,7 +47,7 @@ namespace PaletteRoom
             y += ButtonH + Gap;
 
             m_Grid = UIKit.ScrollGrid(p, "Lookbook Grid", Pad, y, W - 2 * Pad, gridH, new Vector2(CardW, CardH), Gap, 2);
-            m_Empty = UIKit.Label(p, "Empty", "No rooms yet. Finish a design brief, or reveal the room you're in, to start your lookbook.",
+            m_Empty = UIKit.Label(p, "Empty", "No rooms yet. Finish a design brief or reveal this room.",
                 11f, UIKit.MutedTextColor, TextAlignmentOptions.Center);
             UIKit.Place(m_Empty.rectTransform, Pad + 20f, y + 40f, W - 2 * Pad - 40f, 40f);
             y += gridH + Gap;

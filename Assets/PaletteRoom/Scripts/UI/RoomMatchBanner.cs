@@ -81,7 +81,7 @@ namespace PaletteRoom
             m_ScanStarted = Time.unscaledTime;
             m_Title.Localize("One moment…");
             m_Name.Localize("Matching to your room…");
-            m_Details.Localize("Reading the colors around you to pick the palette that suits this room.");
+            m_Details.Localize("Reading your room's colors.");
             SetResultVisible(false);
             Open();
         }
@@ -110,7 +110,7 @@ namespace PaletteRoom
             m_Scanning = false;
 
             var p = match.palette;
-            m_Title.Localize("Using palette that matches colors in this room:");
+            m_Title.Localize("Matched to your room");
             m_Name.Localize(p.name);
             var colors = new[] { p.dominant, p.secondary, p.accent, p.neutral, p.highlight };
             for (int i = 0; i < 5; i++)
@@ -127,8 +127,8 @@ namespace PaletteRoom
             string mainName = main;
             float share = match.roomColors.Length > 0 ? match.roomColors[0].share : 1f;
             string source = match.fromEmulatorScene ? "The emulator's room" : "The room";
-            m_Details.Localize("{0} palette · {1} reads mostly {2} ({3}), so this is the closest of {4} palettes. Pick another anytime from the dock.",
-                Loc.Arg(ColorHarmony.DisplayName(p.harmony)), Loc.Arg(source), Loc.Lazy(() => Loc.ColorName(mainName)), share.ToString("P0"), PalettePresets.All.Count);
+            m_Details.Localize("{0} · {1} is mostly {2} ({3})",
+                Loc.Arg(ColorHarmony.DisplayName(p.harmony)), Loc.Arg(source), Loc.Lazy(() => Loc.ColorName(mainName)), share.ToString("P0"));
             SetResultVisible(true);
             onShown?.Invoke();
             RestartHideTimer();

@@ -71,7 +71,7 @@ namespace PaletteRoom
             UIKit.Place(title.rectTransform, Pad, Pad, 360f, 34f);
             var close = UIKit.Button(p, "Close", "Close", 13f, false, Close);
             UIKit.Place((RectTransform)close.transform, W - Pad - 100f, Pad, 100f, 34f);
-            var sub = UIKit.Label(p, "Subtitle", "Point at the wheel and pinch or pull the trigger to pick a color.",
+            var sub = UIKit.Label(p, "Subtitle", "Pinch the wheel to pick a color.",
                 12f, UIKit.MutedTextColor);
             UIKit.Place(sub.rectTransform, Pad, Pad + 38f, W - 2 * Pad, 18f);
 
@@ -86,7 +86,7 @@ namespace PaletteRoom
             for (int i = 0; i < ColorHarmony.AllRules.Length; i++)
                 BuildRow(p, i, RowY + i * (RowH + RowGap));
 
-            var yours = UIKit.Label(p, "Your Palette", "Your palette · tap a color, then pick on the wheel to set it", 12f, UIKit.TextColor, style: FontStyles.Bold);
+            var yours = UIKit.Label(p, "Your Palette", "Your palette", 12f, UIKit.TextColor, style: FontStyles.Bold);
             UIKit.Place(yours.rectTransform, Pad, SlotY - 22f, 420f, 18f);
             for (int i = 0; i < Slots.Length; i++)
                 BuildSlot(p, i);
@@ -249,11 +249,11 @@ namespace PaletteRoom
 
             var editing = Loc.Arg(Slots[m_EditSlot].ToString());
             if (m_Set.Count == 0)
-                m_Hint.Localize("Picking {0}. Tap another swatch to set more colors.", editing);
+                m_Hint.Localize("Picking {0}", editing);
             else if (m_Set.Count == 1)
-                m_Hint.Localize("Picking {0}. Suggestions keep your set color when it fits.", editing);
+                m_Hint.Localize("Picking {0} · keeps your set color", editing);
             else
-                m_Hint.Localize("Picking {0}. Suggestions keep all {1} set colors when they fit.", editing, m_Set.Count);
+                m_Hint.Localize("Picking {0} · keeps your {1} set colors", editing, m_Set.Count);
         }
 
         void ShowNote(TextMeshProUGUI label, ColorHarmony.Suggestion s)

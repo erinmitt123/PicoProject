@@ -116,6 +116,31 @@ namespace PaletteRoom
 
         bool BehindWall(Vector3 user, Vector3 point) => sceneObstacles != null && sceneObstacles.WallBetween(user, point);
 
+        /// <summary>
+        /// The yaw (degrees, 0–90) that the room's walls run at, from its longest scanned wall, so turning a
+        /// piece snaps square to the walls. 0 (world axes) when no walls are scanned.
+        /// </summary>
+        public float WallYaw
+        {
+            get
+            {
+                if (sceneObstacles == null)
+                    return 0f;
+                float best = 0f, yaw = 0f;
+                foreach (var wall in sceneObstacles.Walls)
+                {
+                    // A wall's long side is whichever half-extent is larger.
+                    var along = wall.half.x >= wall.half.y ? wall.axisX : wall.axisZ;
+                    float length = Mathf.Max(wall.half.x, wall.half.y);
+                    if (length <= best)
+                        continue;
+                    best = length;
+                    yaw = Mathf.Repeat(Mathf.Atan2(along.x, along.y) * Mathf.Rad2Deg, 90f);
+                }
+                return yaw;
+            }
+        }
+
         /// <summary>How many pieces of <paramref name="kind"/> are placed; a <paramref name="variantId"/> narrows it to one size.</summary>
         public int Count(FurnitureKind kind, string variantId = null)
         {
