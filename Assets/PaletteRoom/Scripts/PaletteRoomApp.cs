@@ -154,6 +154,19 @@ namespace PaletteRoom
             room.Changed += UpdateRadio; // the music plays from a radio in the room
             m_Palettes.PaletteChanged += _ => QueueRoomSave();
             m_Palettes.CustomPaletteChanged += _ => NotifyTutorial(TutorialGoal.SavePalette);
+
+            // Each palette implies a furniture style (wood, metal, legs): the pieces follow it.
+            room.SetStyle(FurnitureStyles.ForPalette(m_Palettes.Current));
+            m_Palettes.PaletteChanged += palette =>
+            {
+                var style = FurnitureStyles.ForPalette(palette);
+                if (style == room.Style)
+                    return;
+                // The part-color panel may be showing a piece that's about to be rebuilt.
+                if (m_ObjectColor.gameObject.activeSelf)
+                    m_ObjectColor.Close();
+                room.SetStyle(style);
+            };
             FurnitureClickDetector.Moved += OnFurnitureMoved;
         }
 

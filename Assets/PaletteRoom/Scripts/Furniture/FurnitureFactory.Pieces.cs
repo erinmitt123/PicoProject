@@ -52,7 +52,7 @@ namespace PaletteRoom
                 case FurnitureKind.ThrowBlanket: ThrowBlanket(b, v); return true;
                 case FurnitureKind.WallShelf: WallShelf(b, v); return true;
                 case FurnitureKind.Radio: Radio(b, v); return true;
-                default: return false;
+                default: return BuildNew(b, kind, v);
             }
         }
 

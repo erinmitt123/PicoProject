@@ -106,6 +106,25 @@ namespace PaletteRoom.EditorTools
             Debug.Log($"[PaletteRoom] Furniture assets rebuilt → {LibraryPath}");
         }
 
+        /// <summary>
+        /// Re-bakes only the shopping-list pictures (after catalog pieces are added or changed), leaving
+        /// the scanned models, textures and materials as they are.
+        /// </summary>
+        [MenuItem("Palette Room/Rebake Furniture Icons")]
+        public static void RebakeIcons()
+        {
+            var library = AssetDatabase.LoadAssetAtPath<FurnitureLibrary>(LibraryPath);
+            if (library == null)
+            {
+                Debug.LogError("[PaletteRoom] No furniture library yet; run Palette Room ▸ Rebuild Furniture Assets.");
+                return;
+            }
+            library.icons = BakeIcons(library);
+            EditorUtility.SetDirty(library);
+            AssetDatabase.SaveAssets();
+            Debug.Log($"[PaletteRoom] Furniture icons rebaked: {library.icons.Length}.");
+        }
+
         // ---- icons ------------------------------------------------------------------------
 
         const string IconDir = Root + "/Icons";

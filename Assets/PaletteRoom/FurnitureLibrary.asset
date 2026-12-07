@@ -61,15 +61,6 @@ MonoBehaviour:
   - kind: 0
     variantId: chaise
     icon: {fileID: -3688244800366164817, guid: 15ce90bfac70c324db575ce91c36e6e6, type: 3}
-  - kind: 3
-    variantId: 4x6
-    icon: {fileID: 5493272268539076030, guid: c6cf3a6da3b54544faa3a2204f6601cb, type: 3}
-  - kind: 3
-    variantId: 5x8
-    icon: {fileID: 3703195050310991628, guid: 447897e1841e8644895fa213b03604d0, type: 3}
-  - kind: 3
-    variantId: 8x10
-    icon: {fileID: 8351324720162280206, guid: 952492a0f80001549afd62f43508137e, type: 3}
   - kind: 1
     variantId: standard
     icon: {fileID: 3923885345027135322, guid: bfe29e262fe42584e85659a587d50fb1, type: 3}
@@ -235,6 +226,66 @@ MonoBehaviour:
   - kind: 25
     variantId: retro
     icon: {fileID: -7341709088151322575, guid: 431a76b3c4d36c04da59996f533f1b3a, type: 3}
+  - kind: 41
+    variantId: twin
+    icon: {fileID: -6231667589313296030, guid: 3a192fcc9d7be8f49aca61511deb0d0b, type: 3}
+  - kind: 41
+    variantId: queen
+    icon: {fileID: -3737128953392414397, guid: 84ea1c5c04c09c24c96f8271e6cd29d9, type: 3}
+  - kind: 41
+    variantId: king
+    icon: {fileID: 8431791841598921772, guid: 69b2a925dd9e35e4f9e7096eacc85350, type: 3}
+  - kind: 42
+    variantId: two
+    icon: {fileID: -4400623839092185188, guid: 31b9224dc251a834c881e4e26c8354b7, type: 3}
+  - kind: 42
+    variantId: three
+    icon: {fileID: -2770892571134597548, guid: 33db53bdcc560f44892aab7b142eb08a, type: 3}
+  - kind: 43
+    variantId: slipper
+    icon: {fileID: 4291474175138735859, guid: 526c6461ed819a349a93d329333d1b1e, type: 3}
+  - kind: 43
+    variantId: club
+    icon: {fileID: -2815807020319576526, guid: 6efbe0574d4f5f449a4d42295e8a7279, type: 3}
+  - kind: 44
+    variantId: 120
+    icon: {fileID: -1549124808257227465, guid: 61f58ba5cab9b3e4abc36c6d7ea4494a, type: 3}
+  - kind: 44
+    variantId: 160
+    icon: {fileID: -2155577233476064530, guid: 9f216003f9f34ce44887d5664bbdcecb, type: 3}
+  - kind: 45
+    variantId: standard
+    icon: {fileID: 4161105503112558762, guid: a95b84606d9659246a4c9d92b7286e21, type: 3}
+  - kind: 46
+    variantId: narrow
+    icon: {fileID: 86907827044248788, guid: 9b195c2670e55a64aa8624b8a417f9f2, type: 3}
+  - kind: 46
+    variantId: wide
+    icon: {fileID: 2323360226212848215, guid: 20b3db7cf65449c40b2a23546c8c2320, type: 3}
+  - kind: 47
+    variantId: two
+    icon: {fileID: 2617525497564576155, guid: 88141f327ced92c45afc3c45237b2364, type: 3}
+  - kind: 47
+    variantId: three
+    icon: {fileID: -1197721967433481370, guid: 809d528aac4bb684db77f574c426aeaf, type: 3}
+  - kind: 48
+    variantId: square
+    icon: {fileID: -3698510437205786761, guid: 6619b944791672444ade33be4f12cccd, type: 3}
+  - kind: 48
+    variantId: round
+    icon: {fileID: 3352368868680488973, guid: 37880a2727939d449bfeb5e66b26df81, type: 3}
+  - kind: 49
+    variantId: small
+    icon: {fileID: 4620406011737471216, guid: 90a968e09801c8449b3acfee6615f284, type: 3}
+  - kind: 49
+    variantId: large
+    icon: {fileID: 1063292748932839461, guid: 64f70fcbf10617e49a8ce6b23490164c, type: 3}
+  - kind: 50
+    variantId: small
+    icon: {fileID: 1492417460156705776, guid: 223332f1a3aee31479ed358213e8840d, type: 3}
+  - kind: 50
+    variantId: large
+    icon: {fileID: -3104540190343046709, guid: 4a39c1f1cdc1e83459936ce07a54a6d4, type: 3}
   - kind: 26
     variantId: standard
     icon: {fileID: -5786953953403193664, guid: 242c71c5ff8a9a547be4b73e8c84bad7, type: 3}

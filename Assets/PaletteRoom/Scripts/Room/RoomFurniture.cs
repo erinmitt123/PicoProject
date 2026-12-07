@@ -185,7 +185,8 @@ namespace PaletteRoom
             var forward = FlatForward(head);
             var rotation = Quaternion.LookRotation(-forward, Vector3.up);
             var preferred = head.position + forward * addDistance;
-            float height = kind == FurnitureKind.WallArt ? 1.2f : 0f; // hung at picture height
+            // Hung at picture height; a clock a little higher, where clocks go.
+            float height = kind == FurnitureKind.WallArt ? 1.2f : kind == FurnitureKind.WallClock ? 1.6f : 0f;
 
             var item = Factory.Create(kind, FurnitureCatalog.Get(kind).Variant(variantId), root);
             var spot = new Vector3(preferred.x, floorY + height, preferred.z);
@@ -431,6 +432,50 @@ namespace PaletteRoom
 
         /// <summary>How far a restored piece may shift to clear something; any further and the design doesn't fit.</summary>
         const float RestoreNudge = 0.4f;
+
+        /// <summary>The style code-built pieces are built in (scanned pieces keep their own look).</summary>
+        public FurnitureStyle Style => Factory.Style;
+
+        /// <summary>
+        /// Switches the furniture style and rebuilds every code-built piece in it, in place: same spot,
+        /// size and color picks. A piece being held keeps its old build until the next change.
+        /// </summary>
+        public void SetStyle(FurnitureStyle style)
+        {
+            if (Factory.Style == style)
+                return;
+            Factory.Style = style;
+            Prune();
+            int rebuilt = 0;
+            for (int i = 0; i < m_Items.Count; i++)
+            {
+                var old = m_Items[i];
+                if (library != null && library.PrefabFor(old.Kind) != null)
+                    continue; // scanned pieces have their own look
+                if (old.TryGetComponent<UnityEngine.XR.Interaction.Toolkit.Interactables.XRGrabInteractable>(out var grab) && grab.isSelected)
+                    continue;
+                var item = Factory.Create(old.Kind, FurnitureCatalog.Get(old.Kind).Variant(old.VariantId), old.transform.parent);
+                if (!Mathf.Approximately(old.Size, 1f))
+                    item.SetSize(old.Size);
+                item.transform.SetPositionAndRotation(old.transform.position, old.transform.rotation);
+                foreach (var zone in old.Zones)
+                {
+                    if (zone.Override is PaletteSlot pick)
+                        foreach (var z in item.Zones)
+                            if (z.ZoneName == zone.ZoneName)
+                                z.SetOverride(pick, 0f);
+                }
+                // Same place in the palette's order, so accent pieces keep their accent colors.
+                if (PaletteManager.Instance != null)
+                    PaletteManager.Instance.Replace(old, item);
+                m_Items[i] = item;
+                DestroyObject(old.gameObject);
+                rebuilt++;
+            }
+            Debug.Log($"[PaletteRoom] Furniture style now {FurnitureStyles.Look(style).name}; {rebuilt} pieces rebuilt.");
+            if (rebuilt > 0)
+                Changed?.Invoke();
+        }
 
         public void Clear()
         {

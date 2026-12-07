@@ -103,6 +103,21 @@ namespace PaletteRoom
 
         public void Unregister(FurnitureItem item) => m_Items.Remove(item);
 
+        /// <summary>
+        /// Puts <paramref name="replacement"/> (a rebuild of <paramref name="old"/>) in its place in the
+        /// order, so the accent color the old piece had by its position stays with the new one.
+        /// </summary>
+        public void Replace(FurnitureItem old, FurnitureItem replacement)
+        {
+            int index = m_Items.IndexOf(old);
+            if (index < 0 || replacement == null)
+                return;
+            m_Items.Remove(replacement);
+            index = m_Items.IndexOf(old);
+            m_Items[index] = replacement;
+            ApplyToItem(replacement, index, Current, animate: false);
+        }
+
         /// <summary>Saves <paramref name="palette"/> alongside the presets as "My palette N" and restyles the room with it.</summary>
         public void SetCustomPalette(ColorPalette palette)
         {

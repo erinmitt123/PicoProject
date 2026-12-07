@@ -164,6 +164,38 @@ namespace PaletteRoom
             new Entry(FurnitureKind.Radio, "Radio", "Radios", FurnitureRole.Accent, 0,
                 new FurnitureVariant("retro", "Retro", "32 × 20 cm", new Vector3(0.32f, 0.2f, 0.12f))),
 
+            // ---- bedroom, living and office/decor (built in FurnitureFactory.More.cs) ----
+            new Entry(FurnitureKind.Bed, "Bed", "Beds", FurnitureRole.Dominant, 1,
+                new FurnitureVariant("twin", "Twin", "99 × 190 cm", new Vector3(0.99f, 1.0f, 2.0f), seats: 1),
+                new FurnitureVariant("queen", "Queen", "160 × 200 cm", new Vector3(1.6f, 1.1f, 2.1f), seats: 2),
+                new FurnitureVariant("king", "King", "193 × 203 cm", new Vector3(1.95f, 1.15f, 2.15f), seats: 2)),
+            new Entry(FurnitureKind.Wardrobe, "Wardrobe", "Wardrobes", FurnitureRole.Secondary, 0,
+                new FurnitureVariant("two", "2 doors", "100 × 200 cm", new Vector3(1.0f, 2.0f, 0.6f), cells: new Vector2Int(2, 1)),
+                new FurnitureVariant("three", "3 doors", "150 × 200 cm", new Vector3(1.5f, 2.0f, 0.6f), cells: new Vector2Int(3, 1))),
+            new Entry(FurnitureKind.AccentChair, "Accent Chair", "Armchairs", FurnitureRole.Secondary, 1,
+                new FurnitureVariant("slipper", "Slipper", "62 × 74 cm", new Vector3(0.62f, 0.82f, 0.74f)),
+                new FurnitureVariant("club", "Club", "78 × 80 cm", new Vector3(0.78f, 0.78f, 0.8f), seats: 1)),
+            new Entry(FurnitureKind.Sideboard, "Sideboard", "Sideboards", FurnitureRole.Secondary, 1,
+                new FurnitureVariant("120", "120 cm", "120 × 45 cm", new Vector3(1.2f, 0.78f, 0.45f), cells: new Vector2Int(3, 1)),
+                new FurnitureVariant("160", "160 cm", "160 × 45 cm", new Vector3(1.6f, 0.78f, 0.45f), cells: new Vector2Int(4, 1))),
+            new Entry(FurnitureKind.ArcLamp, "Arc Lamp", "Lamps", FurnitureRole.Accent, 0,
+                new FurnitureVariant("standard", "Arc", "190 cm · 130 cm reach", new Vector3(0.44f, 1.9f, 1.3f))),
+            new Entry(FurnitureKind.LadderShelf, "Ladder Shelf", "Bookshelves", FurnitureRole.Secondary, 0,
+                new FurnitureVariant("narrow", "Narrow", "60 × 180 cm", new Vector3(0.6f, 1.8f, 0.4f), cells: new Vector2Int(1, 5)),
+                new FurnitureVariant("wide", "Wide", "90 × 180 cm", new Vector3(0.9f, 1.8f, 0.42f), cells: new Vector2Int(1, 5))),
+            new Entry(FurnitureKind.FilingCabinet, "Filing Cabinet", "Filing cabinets", FurnitureRole.Accent, 0,
+                new FurnitureVariant("two", "2 drawers", "42 × 70 cm", new Vector3(0.42f, 0.7f, 0.55f), cells: new Vector2Int(1, 2)),
+                new FurnitureVariant("three", "3 drawers", "42 × 100 cm", new Vector3(0.42f, 1.0f, 0.55f), cells: new Vector2Int(1, 3))),
+            new Entry(FurnitureKind.FloorCushion, "Floor Cushion", "Floor cushions", FurnitureRole.Accent, 0,
+                new FurnitureVariant("square", "Square", "60 × 60 cm", new Vector3(0.6f, 0.15f, 0.6f)),
+                new FurnitureVariant("round", "Round", "Ø 65 cm", new Vector3(0.65f, 0.16f, 0.65f), seats: 1)),
+            new Entry(FurnitureKind.WallClock, "Wall Clock", "Clocks", FurnitureRole.Accent, 0,
+                new FurnitureVariant("small", "Small", "Ø 30 cm", new Vector3(0.3f, 0.3f, 0.04f)),
+                new FurnitureVariant("large", "Large", "Ø 45 cm", new Vector3(0.45f, 0.45f, 0.04f))),
+            new Entry(FurnitureKind.Basket, "Basket", "Baskets", FurnitureRole.Accent, 1,
+                new FurnitureVariant("small", "Small", "Ø 30 cm", new Vector3(0.3f, 0.28f, 0.3f)),
+                new FurnitureVariant("large", "Large", "Ø 42 cm", new Vector3(0.42f, 0.4f, 0.42f))),
+
             // ---- scanned pieces (Poly Haven, see Models/CREDITS.md) ----
             new Entry(FurnitureKind.Settee, "Settee", "Sofas", FurnitureRole.Dominant, 0,
                 new FurnitureVariant("standard", "Standard", "157 × 66 cm")),
@@ -275,6 +307,24 @@ namespace PaletteRoom
                     return (0.7f, 1.4f);
                 case FurnitureKind.Radio:
                     return (0.85f, 1.15f);
+
+                // The newer range.
+                case FurnitureKind.Bed:
+                    return (0.95f, 1.05f);   // mattress sizes are standard
+                case FurnitureKind.AccentChair:
+                    return (0.92f, 1.08f);
+                case FurnitureKind.Wardrobe:
+                case FurnitureKind.Sideboard:
+                case FurnitureKind.FilingCabinet:
+                case FurnitureKind.LadderShelf:
+                    return (0.85f, 1.15f);
+                case FurnitureKind.ArcLamp:
+                    return (0.9f, 1.1f);
+                case FurnitureKind.FloorCushion:
+                case FurnitureKind.Basket:
+                    return (0.8f, 1.25f);
+                case FurnitureKind.WallClock:
+                    return (0.7f, 1.4f);
                 default:
                     return (0.9f, 1.1f);
             }

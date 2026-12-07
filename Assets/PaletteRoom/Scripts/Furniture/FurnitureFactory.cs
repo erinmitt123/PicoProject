@@ -51,6 +51,17 @@ namespace PaletteRoom
         ArchedMirror,
         CeramicVase,
         Succulent, // new kinds go at the end: saved rooms store the number
+        // Bedroom, living and office/decor (FurnitureFactory.More.cs).
+        Bed,
+        Wardrobe,
+        AccentChair,
+        Sideboard,
+        ArcLamp,
+        LadderShelf,
+        FilingCabinet,
+        FloorCushion,
+        WallClock,
+        Basket,
     }
 
     /// <summary>
@@ -160,6 +171,7 @@ namespace PaletteRoom
                     return FurnitureMount.Free; // accessories sit on other pieces
                 case FurnitureKind.WallShelf:
                 case FurnitureKind.ArchedMirror:
+                case FurnitureKind.WallClock:
                     return FurnitureMount.Wall;
                 default: return FurnitureMount.Floor;
             }

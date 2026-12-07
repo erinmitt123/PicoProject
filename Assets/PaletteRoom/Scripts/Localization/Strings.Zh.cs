@@ -210,6 +210,16 @@ namespace PaletteRoom
             ["Arched Mirror"] = "拱形镜",
             ["Ceramic Vase"] = "陶瓷花瓶",
             ["Succulent"] = "多肉植物",
+            ["Bed"] = "床",
+            ["Wardrobe"] = "衣柜",
+            ["Accent Chair"] = "单人休闲椅",
+            ["Sideboard"] = "餐边柜",
+            ["Arc Lamp"] = "弧形落地灯",
+            ["Ladder Shelf"] = "梯形书架",
+            ["Filing Cabinet"] = "文件柜",
+            ["Floor Cushion"] = "地垫坐垫",
+            ["Wall Clock"] = "挂钟",
+            ["Basket"] = "收纳篮",
 
             // ---- furniture: categories ----------------------------------------------------------------
             ["Sofas"] = "沙发",
@@ -237,6 +247,13 @@ namespace PaletteRoom
             ["Throws"] = "盖毯",
             ["Wall shelves"] = "置物架",
             ["Radios"] = "收音机",
+            ["Beds"] = "床",
+            ["Wardrobes"] = "衣柜",
+            ["Sideboards"] = "餐边柜",
+            ["Filing cabinets"] = "文件柜",
+            ["Floor cushions"] = "坐垫",
+            ["Clocks"] = "挂钟",
+            ["Baskets"] = "收纳篮",
 
             // ---- furniture: sizes ---------------------------------------------------------------------
             ["Loveseat"] = "双人座",
@@ -274,6 +291,16 @@ namespace PaletteRoom
             ["Double"] = "双层",
             ["80 cm, two tiers"] = "80 厘米，两层",
             ["Retro"] = "复古款",
+            ["Twin"] = "单人床",
+            ["Queen"] = "双人床",
+            ["King"] = "加大双人床",
+            ["2 doors"] = "两门",
+            ["3 doors"] = "三门",
+            ["Slipper"] = "无扶手款",
+            ["Club"] = "俱乐部款",
+            ["Arc"] = "弧形",
+            ["190 cm · 130 cm reach"] = "190 厘米 · 伸出 130 厘米",
+            ["Narrow"] = "窄款",
 
             // ---- furniture: parts (piece colors) ------------------------------------------------------
             ["Pick a color for each part."] = "为每个部分选择颜色。",
@@ -336,6 +363,16 @@ namespace PaletteRoom
             ["Pot"] = "花盆",
             ["Bins"] = "收纳筐",
             ["part:Finish"] = "饰面", // a painted surface; the button "Finish" means done
+            ["Headboard"] = "床头板",
+            ["Mattress"] = "床垫",
+            ["Bedding"] = "床品",
+            ["Handles"] = "拉手",
+            ["Arm"] = "灯臂",
+            ["Button"] = "纽扣",
+            ["Rim"] = "边框",
+            ["Face"] = "表盘",
+            ["Hands"] = "指针",
+            ["Weave"] = "编织",
 
             // ---- design briefs ------------------------------------------------------------------------
             ["Design to a goal and earn up to three stars."] = "按目标来设计，最多可获得三颗星。",
